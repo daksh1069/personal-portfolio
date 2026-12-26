@@ -35,10 +35,12 @@ Writes each dataset to two places:
 | `lob.json` | `lob_and_data_parser` | Session metadata, benchmark latency histogram, thinned mid/spread path, and per-minute message rates from `docs/dashboard_data.json`; the full replay dashboard is kept in `be/data/replay/lob-replay.html` (not deployed while the project is hidden) |
 
 **Integrity rule:** everything charted on the site is copied unmodified from
-those repos' published result files. The only derived series are (a) VRP NAV
+those repos' published result files. The only derived series are (a) the naked-short
+TSLL benchmark, rebased to open at the engine's start date as in the report and
+checked against the published max drawdown at export time, (b) VRP NAV
 compounding, which replicates the source repo's own stated methodology and
 is checked against its published totals at export time (the script prints
-the reconciliation), and (b) unit/indexing conversions (×100 for percent).
+the reconciliation), and (c) unit/indexing conversions (×100 for percent).
 The exporter fails loudly if a source repo is missing.
 
 Re-run the exporter (and commit the regenerated JSON) whenever a source

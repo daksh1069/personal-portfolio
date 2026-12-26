@@ -71,16 +71,22 @@ def export_floor_engine() -> None:
             dates = df["Date"]
         curves[key] = r(df["equity"] * 100, 2)  # indexed to 100
 
-    # Naked-short TSLL benchmark: the repo's own published equity series
-    # (results/double_short/equity.csv), aligned to the floor-engine dates.
+    # Naked-short TSLL benchmark, opened at the engine's own start (the
+    # 2022-08-12 close) as in the report's Table 4. The repo's series
+    # (results/double_short/equity.csv) opens the short a few days earlier, so
+    # rebase it: static-short equity is 2 - P/P0, hence P/P0 = 2 - equity.
     naked_df = pd.read_csv(root / "results" / "double_short" / "equity.csv", parse_dates=["Date"])
-    naked = naked_df.set_index("Date")["equity"].reindex(dates).ffill() * 100
+    naked = naked_df.set_index("Date")["equity"].reindex(dates).ffill()
+    naked = (2 - (2 - naked) / (2 - naked.iloc[0])) * 100
     curves["nakedShort"] = r(naked, 2)
     dd = (naked / naked.cummax() - 1).min()
-    print(f"  naked-short TSLL (published series): final {naked.iloc[-1]:.1f}, maxDD {dd:.1%}")
+    print(f"  naked-short TSLL (opened at engine start): final {naked.iloc[-1]:.1f}, maxDD {dd:.1%}")
 
     dial = pd.read_csv(res / "risk_dial.csv")
     lineage = pd.read_csv(res / "lineage.csv")
+    published_dd = lineage.set_index("Strategy").loc["Naked Short TSLL", "MaxDD"]
+    if abs(dd - published_dd) > 1e-6:
+        raise SystemExit(f"naked-short maxDD {dd:.4%} != published {published_dd:.4%}")
     summary = pd.read_csv(res / "summary.csv")
     verification = pd.read_csv(res / "verification.csv")
 
