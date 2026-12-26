@@ -12,8 +12,8 @@ export const education: Education[] = [
     school: "North Carolina State University (NCSU)",
     degree: "Master of Financial Mathematics",
     location: "Raleigh, NC",
-    period: "Dec 2027",
-    gpa: "3.66 / 4.0",
+    period: "May 2027",
+    gpa: "3.95 / 4.0",
     coursework: [
       "Linear Matrix & Transformation",
       "Linear Algebra",

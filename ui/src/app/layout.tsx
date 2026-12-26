@@ -6,7 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { site } from "@/data/site";
+import { site, siteUrl } from "@/data/site";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -19,6 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: `${site.name} — ${site.role}`,
   description: site.tagline,
   openGraph: {

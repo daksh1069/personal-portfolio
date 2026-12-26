@@ -11,11 +11,12 @@ const options = [
   { value: "dark", icon: Moon, label: "Dark" },
 ] as const;
 
+const subscribe = () => () => {};
+
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => setMounted(true), []);
+  // False on the server and during hydration, true afterwards.
+  const mounted = React.useSyncExternalStore(subscribe, () => true, () => false);
 
   return (
     <div className="flex items-center gap-0.5 rounded-full border border-border bg-muted/60 p-0.5">

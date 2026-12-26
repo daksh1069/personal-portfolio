@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, FileDown, MapPin } from "lucide-react";
 import { site } from "@/data/site";
@@ -11,7 +12,7 @@ const stats = [
   { label: "Guaranteed MaxDD bound (LETF hedge)", value: "15.0%" },
   { label: "Net Sharpe (short-variance carry)", value: "1.84" },
   { label: "VIX replication corr.", value: "0.9909" },
-  { label: "Delta-hedge variance reduction", value: "26.1×" },
+  { label: "Heston IV RMSE (SPX, T≥30d)", value: "0.78 vol pts" },
 ];
 
 export function Hero() {
@@ -62,10 +63,10 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.18 }}
           className="mt-8 flex flex-wrap items-center gap-3"
         >
-          <a href="/#projects" className={cn(buttonVariants({ size: "lg" }), "gap-2")}>
+          <Link href="/#projects" className={cn(buttonVariants({ size: "lg" }), "gap-2")}>
             View Projects
             <ArrowRight className="h-4 w-4" />
-          </a>
+          </Link>
           <a
             href={site.links.resume}
             target="_blank"

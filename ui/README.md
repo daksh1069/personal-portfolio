@@ -45,21 +45,28 @@ npm run lint
 
 ```
 src/
-  app/                     routes (/, /projects/[slug])
+  app/                     routes (/, /projects/[slug], /api/visitors), sitemap, robots, social image
   components/
     sections/               homepage sections (Hero, Projects, Experience, …)
     charts/                 Recharts wrappers, one per chart
     projects/               ProjectCard
     ui/                     shadcn/ui primitives — regenerate via `npx shadcn add <name>`
-  data/                     site content (resume-derived): projects, experience, education, skills
+  data/                     site content (resume-derived): projects, experience, education, skills, extracurriculars
   data/generated/           JSON written by ../be/scripts/*.py — do not hand-edit
-  lib/mock-series.ts        seeded, deterministic chart data for the homepage cards
+  lib/utils.ts              `cn` class-name helper
 ```
 
 Adding a new project: edit `src/data/projects.ts`. The slug becomes its
 detail page route automatically (`/projects/<slug>`) via
 `generateStaticParams` in `src/app/projects/[slug]/page.tsx` — wire up a
-chart for it in that file's `ProjectCharts` switch.
+chart for it in that file's `ProjectCharts` switch and in `CardChart`
+(`src/components/projects/project-card.tsx`).
+
+Hiding a project: set `hidden: true` on it and move its charts to
+`src/components/projects/hidden-project-charts.tsx`, which is not imported, so
+nothing about it is deployed.
+
+The resume is served at `/Kumar_Daksh_Resume.pdf`; `/resume.pdf` redirects to it.
 
 ## Notes
 

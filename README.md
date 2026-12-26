@@ -5,7 +5,7 @@ Personal portfolio site: quant finance / ML projects, experience, and background
 ## Layout
 
 - **`ui/`** — Next.js 16 frontend (TypeScript, Tailwind v4, shadcn/ui, Framer Motion, Recharts). This is what deploys to Vercel. See [`ui/README.md`](ui/README.md).
-- **`be/`** — Python venv. Exports **real published results** from the source project repositories (the TSLA/TSLL guaranteed-floor engine, the SPX variance-swap replication, the IRD pricing engine) into `ui/src/data/generated/*.json`. Nothing here runs at request time — it's an offline export step, so hosting stays free and pages stay static. See [`be/README.md`](be/README.md) for the source-repo table and integrity rules.
+- **`be/`** — Python venv. Exports **real published results** from the source project repositories (the TSLA/TSLL guaranteed-floor engine, the SPX variance-swap replication, the SPX volatility surface, and others) into `ui/src/data/generated/*.json`. Nothing here runs at request time — it's an offline export step, so hosting stays free and pages stay static. See [`be/README.md`](be/README.md) for the source-repo table and integrity rules.
 
 ## Quick start
 
@@ -21,16 +21,17 @@ cd be && source .venv/bin/activate && python scripts/export_site_data.py
 
 Everything renders from data in `ui/src/data/` (resume content) and
 `ui/src/data/generated/` (real result files exported by `be/`) — no live
-backend, no database, no API calls at runtime. That's intentional: it's the
-fastest and cheapest way to host a portfolio (pure static + CDN caching on
-Vercel). The dynamic-hedging project's full LaTeX report is served at
+backend for project content. That's intentional: it's the fastest and cheapest
+way to host a portfolio (static pages + CDN caching on Vercel). The one runtime
+endpoint is `/api/visitors`, the footer visitor counter, backed by Upstash
+Redis; it hides itself when the Redis env vars are not set. Vercel Web
+Analytics is also enabled. The dynamic-hedging project's full LaTeX report is served at
 `/reports/tsla-tsll-hedging-report.pdf`.
 
 If a project later needs *live* interactivity beyond a precomputed grid
 (arbitrary parameter recompute, not just picking a point on a slider), the
-plan is a Vercel Python serverless function backed by Upstash Redis
-(free tier) for caching — see notes in `be/README.md`. Nothing like that
-exists yet.
+plan is a Vercel Python serverless function, cached in Upstash Redis
+(free tier) — see notes in `be/README.md`. That does not exist yet.
 
 ## Deploy
 

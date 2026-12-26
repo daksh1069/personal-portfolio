@@ -5,9 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/reveal";
 import { FloorEquityChart } from "@/components/charts/floor-equity-chart";
 import { VrpTrackingChart } from "@/components/charts/vrp-charts";
-import { IrdCurveChart } from "@/components/charts/ird-charts";
 import { VolSurface3D } from "@/components/charts/vol-surface-charts";
-import { LobMidChart } from "@/components/charts/lob-charts";
 import { GithubIcon } from "@/components/icons";
 
 function CardChart({ chart }: { chart: Project["chart"] }) {
@@ -16,12 +14,10 @@ function CardChart({ chart }: { chart: Project["chart"] }) {
       return <FloorEquityChart variant="compact" />;
     case "vrp":
       return <VrpTrackingChart />;
-    case "ird":
-      return <IrdCurveChart />;
     case "vol-surface":
       return <VolSurface3D compact />;
-    case "lob":
-      return <LobMidChart compact />;
+    default:
+      return null; // hidden projects: see hidden-project-charts.tsx
   }
 }
 

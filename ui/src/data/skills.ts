@@ -6,7 +6,7 @@ export type SkillGroup = {
 export const skills: SkillGroup[] = [
   {
     label: "Languages",
-    items: ["Python", "Pandas", "NumPy", "SciPy", "scikit-learn", "PyTorch", "TensorFlow", "C", "C++", "Java"],
+    items: ["Python", "Pandas", "NumPy", "SciPy", "scikit-learn", "PyTorch", "TensorFlow", "Matplotlib", "Transformers", "C", "C++", "Java"],
   },
   {
     label: "Quant / Finance",
@@ -22,7 +22,7 @@ export const skills: SkillGroup[] = [
   },
   {
     label: "Databases & Cloud",
-    items: ["PostgreSQL", "MySQL", "AWS (Lambda, EC2, ECR)", "GCP (BigQuery)", "Docker", "MLflow"],
+    items: ["PostgreSQL", "MySQL", "SQL", "AWS (Lambda, EC2, ECR)", "GCP (BigQuery)", "Docker", "MLflow"],
   },
   {
     label: "Protocols & Systems",
