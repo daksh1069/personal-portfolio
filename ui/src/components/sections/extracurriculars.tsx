@@ -29,6 +29,9 @@ export function Extracurriculars() {
                   {item.period}
                 </span>
               </div>
+              {item.description ? (
+                <p className="mt-4 text-sm text-foreground/85">{item.description}</p>
+              ) : null}
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {item.highlights.map((highlight) => (
                   <Badge key={highlight} variant="outline" className="font-normal">

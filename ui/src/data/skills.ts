@@ -14,7 +14,7 @@ export const skills: SkillGroup[] = [
       "Options & Derivative Pricing",
       "Stochastic Calculus",
       "Local Vol (Dupire)",
-      "Stochastic Vol (Heston, SLV)",
+      "Stochastic Vol (Heston)",
       "Variance Swaps",
       "Backtesting",
       "Bloomberg Terminal & API",

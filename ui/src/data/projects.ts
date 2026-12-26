@@ -130,7 +130,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "vol-model-calibration",
-    title: "Volatility Surface Calibration — SVI, Local Vol & Heston (SPX)",
+    title: "Volatility Surface Calibration: SVI, Local Volatility and Heston (SPX)",
     org: "North Carolina State University (group project)",
     period: "Jan 2026 – May 2026",
     summary:
